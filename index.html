@@ -1,42 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hidden Impact CMU</title>
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-    }
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: #111111;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      text-align: center;
-      padding: 0 24px;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    p {
-      margin: 0.75rem 0 0;
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
-      color: #666666;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Impact CMU</title>
+<meta name="description" content="Stories from the CMU community, printed as receipts. Click a receipt to read it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf5;--ink:#161616;--wall:#eceeef;--wood:#b9864e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--ink);background:var(--wall);min-height:100vh;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.2px),radial-gradient(rgba(255,255,255,.7) 1px,transparent 1.2px);
+  background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+header{padding:28px 20px 18px;text-align:center;background:#f6f6f4;border-bottom:10px solid var(--wood);box-shadow:0 2px 0 #8d6436}
+h1{margin:0;font-size:clamp(20px,4vw,34px);letter-spacing:.14em;font-weight:700}
+header p{margin:10px auto 0;max-width:560px;font-size:13px;line-height:1.55;color:#444}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:#fff;border:0;padding:9px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,.r:focus-visible,.x:focus-visible{outline:3px solid #c41230;outline-offset:3px}
+.count{font-size:11px;color:#666;margin-top:10px;letter-spacing:.06em}
+
+/* the wall */
+#wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:0 26px;padding:0 16px 80px;max-width:1500px;margin:0 auto}
+.strand{display:flex;flex-direction:column;align-items:center;width:138px;transform-origin:top center;animation:sway var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
+.strand:hover{animation-play-state:paused}
+@keyframes sway{from{transform:rotate(calc(var(--amp,.7deg)*-1))}to{transform:rotate(var(--amp,.7deg))}}
+.string{width:1px;background:linear-gradient(#b9bcc0,#8f9397);height:var(--h,60px)}
+.clip{width:9px;height:20px;position:relative;margin:-3px 0;z-index:2}
+.clip:before{content:"";position:absolute;left:1px;top:0;width:7px;height:8px;border:1.5px solid #7d8085;border-radius:50%}
+.clip:after{content:"";position:absolute;left:2px;top:7px;width:5px;height:12px;background:linear-gradient(90deg,#9a9da2,#e3e4e6 50%,#84878c);border-radius:1px 1px 3px 3px}
+.r{display:block;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:0;padding:12px 10px 14px;font-size:5.6px;line-height:1.5;
+  box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 14px -6px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s;position:relative;transform:rotate(var(--rot,0deg))}
+.r:hover,.r:focus-visible{transform:rotate(0) scale(1.07);box-shadow:0 2px 2px rgba(0,0,0,.14),0 18px 28px -10px rgba(0,0,0,.5);z-index:3}
+.r.seen{background:#f3f0e6}
+.r b.t{display:block;font-size:8.5px;line-height:1.25;letter-spacing:.04em;margin-bottom:8px;font-weight:700}
+.r span{display:block;margin-bottom:7px;white-space:pre-line}
+.r i{display:block;font-style:normal;text-align:right;font-size:5px;margin-top:10px;letter-spacing:.05em}
+.sq{display:inline-block;width:.75em;height:.75em;background:var(--ink);margin-right:.5em}
+
+/* reading view */
+#ov{position:fixed;inset:0;background:rgba(20,20,22,.72);display:none;overflow-y:auto;z-index:10;padding:0 12px 60px;-webkit-overflow-scrolling:touch}
+#ov.on{display:block}
+.hang{width:min(400px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:center;transform-origin:top center}
+#ov.on .hang{animation:drop .55s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes drop{from{transform:translateY(-70%) rotate(-3deg);opacity:.3}to{transform:none;opacity:1}}
+.hang .string{height:56px;background:#d5d7da}
+.hang .clip{transform:scale(1.6);margin:2px 0 4px}
+.big{width:100%;background:var(--paper);padding:38px 30px 30px;font-size:15px;line-height:1.6;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);position:relative}
+.big:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px}
+.big h2{font-size:21px;line-height:1.3;letter-spacing:.05em;margin:0 0 26px;font-weight:700}
+.big p{margin:0 0 20px;white-space:pre-line}
+.big .q{font-weight:500}
+.big .f{text-align:right;font-size:12px;letter-spacing:.08em;margin:34px 0 0;font-weight:500}
+.big .no{font-size:11px;color:#777;letter-spacing:.08em;margin-bottom:18px;display:flex;justify-content:space-between;border-bottom:1px dashed #999;padding-bottom:10px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(20,20,22,.9) 45%);z-index:11}
+.nav .btn{background:#fff;color:var(--ink)}
+.x{position:fixed;top:12px;right:14px;z-index:12;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:20px;line-height:1}
+footer{text-align:center;font-size:11px;color:#666;padding:0 20px 40px;letter-spacing:.06em}
+@media (max-width:520px){#wall{gap:0 14px;padding:0 8px 60px}.strand{width:calc(33.3vw - 16px);min-width:96px}.big{padding:30px 22px 26px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.strand,#ov.on .hang{animation:none}}
+</style>
 </head>
 <body>
-  <h1>Hidden Impact CMU</h1>
-  <p>Coming soon</p>
+<header>
+  <h1>HIDDEN IMPACT CMU</h1>
+  <p>Stories from the CMU community, printed as receipts and hung on a wall. Pick one off the line to read it.</p>
+  <div class="bar">
+    <button class="btn" id="rand">Pull a random receipt</button>
+  </div>
+  <div class="count" id="count"></div>
+</header>
+<main id="wall" aria-label="Wall of hanging receipts"></main>
+<footer>HIDDEN IMPACT CMU</footer>
+
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="bt">
+  <button class="x" id="close" aria-label="Close receipt">&times;</button>
+  <div class="hang" id="hang">
+    <div class="string"></div><div class="clip"></div>
+    <article class="big">
+      <div class="no"><span id="bn"></span><span>HIDDEN IMPACT CMU</span></div>
+      <h2 id="bt"></h2>
+      <p class="q"><span class="sq"></span><span id="bq"></span></p>
+      <p><span class="sq"></span><span id="ba"></span></p>
+      <p class="f">HIDDEN IMPACT CMU</p>
+    </article>
+  </div>
+  <div class="nav">
+    <button class="btn" id="prev">&larr; Prev</button>
+    <button class="btn" id="next">Next &rarr;</button>
+  </div>
+</div>
+
+<script>
+const STORIES=[{"t": "BUGGY BOYFRIEND", "q": "What unexpected/unassuming interaction led to a life changing connection?", "a": "My freshman year, on my way back from class to studio, I saw the SDC buggy team chairman (at the time) tabling on the cut giving out squishy toys. I asked if the team needed a graphic designer because I wasn't an engineer and I didn't want to run (and I wanted a toy). He said yes and later that week told me to come to rock climbing to meet the team. I didn't know it at the time but that night at rock climbing would be the first time I met the guy who I would end up dating. The first thing he texted me after climbing was to come to rolls at 6 am. I thought it was ridiculous. I still went. We have been together for 2 years, both of which we have run for that buggy team."}, {"t": "CFA ROCKET PIPELINE", "q": "What have you done that you never thought you would do since coming to CMU? (tell us the story of how you ended up doing it)", "a": "Freshman year I was looking for opportunities to do design work. During the fall semester club fair, I saw the Carnegie Mellon Rocket Command booth. Despite not being at all technical, or knowing anything about engineering, I joined as a designer. I was the only CFA student at the time. I have since had the chance to paint rockets, design and own end to end branding, won awards for my paint jobs, and gain exposure to a hyper technical area. I got my first serious job offer as a result of my work for CMRC and now I lead a team of 7 other designers. If you told high school me that I would end up doing all of this I would have never believed you. Put yourself out there and never say never."}, {"t": "RESEARCH REALIZATION", "q": "What is something someone at CMU has said or done for you that’s changed something fundamental about how you view the world? (who were they to you and what was the context?)", "a": "During my sophomore year summer, I couldn't get an internship so I joined a research product to do ux design for AR. As we got further into the project and began interviewing our users, my team and I realized that the problems we were being told to solve for and features we were supposed to be creating were completely misaligned with the reality of the situation. There were a lot of infrastructure issues that would need to be addressed before we should work on what we were assigned. When we presented the findings to our PI, he acknowledged that they were valuable but that we should really be focusing on developing the features our grant was written for. This was my first time really working on the academia/research side of design and it made me realize how constrained it is. I felt horrible because we were designing for underfunded public school teachers and had discovered what could genuinely help them, but we weren't able to develop them. I never want to be in a position like that again."}, {"t": "ROBO FRIENDS", "q": "What’s an unexpected side quest you’ve gone on at CMU that turned into a lasting memory? (and why did you go on it in the first place)", "a": "During sophomore summer I was on campus for research and all of my friends were away for internships. One day after work I walked down to the Gates volleyball court and saw people playing. I asked to play with them despite not knowing who they were. They turned out to be graduate robotics students prepping for a graduate intramural tournament. I ended up joining their team that same day as a pseudo MSR student and meeting a lot of master robotics people who I became friends with. I ended up playing different sports with them multiple days a week for the rest of my time at CMU over the summer. I made a bunch of new friends because of it and got to see inside a robotics lab."}, {"t": "UNEXPECTED BESTIE", "q": "Who have you met at CMU that changed your life in some way? How has your life changed? (Tell us the story of how you first met!)", "a": "During Orientation week, I met one of my best friends through my roommate and she’s been there for me during some of my darkest times and has really lifted me up and motivated me to be a better person by finding my spark back"}, {"t": "ROCKET TRAVEL BUDDIES", "q": "Who have you met at CMU that changed your life in some way? How has your life changed? (Tell us the story of how you first met!)", "a": "I met a guy called JC at one of the CMR orientations during both of our sophomore years (covid so freshman remote). We decided to go to the CMRC orientation afterwards and we have been in it together after that. We have visited Cleveland and Guangzhou together as well."}, {"t": "TRAVEL, THEATRE, GRIT", "q": "What have you done that you never thought you would do since coming to CMU? (tell us the story of how you ended up doing it)", "a": "I have had such an interesting life since leaving CMU. I have been backstage at the Apollo theatre, I have been to the grotto and the grounds of the playboy mansion, and I went to Martha's Vineyard with Spike Lee's production crew. CMU made me fall in love with theatre, and I pursued costume design after I left. CMU is the best place to be inspired and to learn to pursue your dreams with grit."}, {"t": "BROTHER BONDING", "q": "What have you done that you never thought you would do since coming to CMU? (tell us the story of how you ended up doing it)", "a": "Paint the fence and camp it. I thought it was kinda dumb but then I did it as part of a fraternity event and it was really fun. The people who camped were much more bonded than those who didn't."}, {"t": "CREATE VALUE CREATE FREEDOM", "q": "What has a professor said to you that stuck with you/has a professor impacted you in a way that changed how you look at studies/the world? (Tell us the story!)", "a": "One prof said that our major (Information Systems) is about creating value. It does not matter what avenue you do it through at all. You can do hardware, software, consulting, management. Whatever you can create value with. This is how I have operated ever since. I do not need to corner myself into one field of study, I can study and work in any field across departments and industries as long as I can make that bag for myself and my company."}, {"t": "KNIGHT IN SHINING CARDBOARD", "q": "What is a moment of kindness between you and someone on campus (big or small) that has stuck with you? (share an anecdote!)", "a": "Another student on campus who I had never met before helped me carry my gigantic cardboard across campus to Porter"}, {"t": "LATE NIGHT LEAFS", "q": "What have you done that you never thought you would do since coming to CMU? (tell us the story of how you ended up doing it)", "a": "I never would have thought that I would stay in studio until 5am working on my analytical leaf drawings"}, {"t": "TRAUMA BONDING", "q": "What’s a tradition, place, or activity you’ve found that has connected you more with the people you surround yourself with at CMU? Why is it special to you? (and how did you find it?)", "a": "Hazing ritual design homework for classes brought us stronger together in late night studio sessions? Yeah"}, {"t": "HOMETOWN SURPRISE", "q": "What unexpected encounter led to a life changing connection (what is the story behind who you met and you that led you to!)", "a": "Let me be clear, I am an alumni! Met this guy called A*** in a masters class. He was in masters and I was in undergrad. I literally only saw this guy for 2 weeks before he dropped but his hometown is very close to mine and we hang out very often after graduation."}, {"t": "TRAVEL BUDDIES", "q": "What have you done that you never thought you would do since coming to CMU? (tell us the story of how you ended up doing it)", "a": "Traveling with my friends and booking last minute trips around the states with them"}, {"t": "THE GIFT OF AUTONOMY", "q": "What has a student done that changed the way you teach?", "a": "I started letting students pick their skill demos based on whatever they felt was going to be useful to them in the present, so they could start applying those skills sooner"}, {"t": "DENIM SURGERY", "q": "What has a student done that changed the way you teach?", "a": "Emailed me after a class on sutures to share they'd been motivated to learn to patch their jeans"}, {"t": "ANOTHER ONE(HUNDRED)", "q": "What has a professor said to you that stuck with you/has a professor impacted you in a way that changed how you look at studies/the world? (Tell us the story!)", "a": "\"That's great! Do 100 more.\" Professor Herb Olds in my freshman drawing class. I finally had a breakthrough with one of my sketches - I think a self portrait. I have never forgotten that. Constantly striving for improvement has become a core value and I believe it started there."}, {"t": "PROF. NOODLE", "q": "What has a professor said to you that stuck with you/has a professor impacted you in a way that changed how you look at studies/the world? (Tell us the story!)", "a": "A (now retired) CMU MechE professor named Paul Steif would demonstrate stresses and strains in a material (whether it was shear, torsion, bending, or axial) using a pool noodle, and the whole class would make pool noodle jokes and he was definitely in on it, despite otherwise being a very normal and relatively formal professor. It was very funny and we all loved his noodle."}, {"t": "TO OHIO OR NOT TO OHIO", "q": "What’s an unexpected side quest you’ve gone on at CMU that turned into a lasting memory? (and why did you go on it in the first place)", "a": "At CMU as underclassmen we had a mentor (AC, former CMRC president), and we would follow her advice since it was usually very good. At one point we must have miscommunicated or something because JC thought that AC told R*** that we had to go to Cleveland, Ohio for no reason and report back. That weekend they went to Ohio (without AC, who insisted that she had never said any such thing) and had a great time, and from then on going to Ohio for no reason was a great inside joke. Two years later, for the total solar eclipse in North America, the path of totality went through Cleveland so we made a big group trip with many CMRC members to Ohio and had an amazing time"}, {"t": "ROCKET TRIP", "q": "What’s a tradition, place, or activity you’ve found that has connected you more with the people you surround yourself with at CMU? Why is it special to you? (and how did you find it?)", "a": "Overall any overnight trip. For me it has to be the CMRC Huntsville trips. The trip planning, travel, difficulties, and memories are unmatched in terms of getting to know someone. At some point in the convo in the car, secrets get spilled, everything opens up. At some points in the night, groggy half asleep convos will stay with you forever. Very literally as an Alumni my long term friends are mostly CMRC Huntsville trip members."}, {"t": "GEN ED SURPRISE", "q": "What is a class you didn’t think you’d enjoy but ended up loving, and why?", "a": "Materials Selection for Mechanical Engineers, which I only took because it fit my MechE Master's credit requirements, but it was great because it taught a lot about tempering, heat treatment, mixed materials, and fracture mechanics which is still very useful in my work."}, {"t": "GENSHIN CONNECTION", "q": "What unexpected/unassuming interaction led to a life-changing connection?", "a": "I think literally on the last day that a senior called AC was about to leave after graduation, I brought up that I play Genshin Impact, we still be talking daily even now, 4 years later."}, {"t": "NEXT STOP: FRIENDSHIP", "q": "What unexpected/unassuming interaction led to a life-changing connection?", "a": "I met one of my best college friends waiting for a bus on Forbes avenue. We were joined at the hip for a LOT of freshman and sophomore years"}, {"t": "DO THE THING", "q": "Write a message of advice you’d give to others at CMU that you’ve learned through your own experiences with friends/professors/important people in your life here.", "a": "You will never again be surrounded by so many people who will challenge and inspire you every single day. Go to office hours. Take classes that interest you. Experience everything. Work hard, but do something for yourself each week. Learn balance."}, {"t": "THANK YOU FOR SEEING ME", "q": "Write a message for a friend/professor/CMU member about something you’re grateful for them for but haven’t said.", "a": "Dr E.King: Thank you for seeing me. You knew me better than I did at the time. I recently found the letter you wrote for me when I was applying to graduate school and I was surprised by how well you wrote about who I was at the time and how little that has changed over the years"}, {"t": "MINOR TO MAJOR IMPACT", "q": "What’s an unexpected side quest you’ve gone on at CMU that turned into a lasting memory? (and why did you go on it in the first place)", "a": "Take a minor in Game Design. It is part of IDeATe and it has to be the most fun official place at CMU. Maker spaces, fun classes, the most unserious professors. My brother worked in the gaming industry and I wanted to see if I can get into that. Ended up with memories and friends I never would have made otherwise."}, {"t": "SUDDEN SCAVENGER HUNT", "q": "What unexpected encounter led to a life changing connection (what is the story behind who you met and you that led you to!)", "a": "During freshman orientation week, I said bye to my floor mate during dinner in that UC gymnasium. She left, so I turned to finish my food and the other people at the circle table. There was my OC, and a bunch of Stever guys that were sitting in the Hill section for some reason. They randomly invited me to join them in the KGB scavenger hunt, and I said yes without thinking. I was worried for a second because we were taking an alley route to Doherty (we did not know locations on campus at all), but once we got to the event, we had a really fun time. We’re still friends to this day. Sometimes I think about what my experience would have been without meeting them on that off chance that week."}, {"t": "BEGINNER KNOCKOUT", "q": "What have you done that you never thought you would do since coming to CMU? (tell us the story of how you ended up doing it)", "a": "I never thought I’d get into boxing. Because I have friends with more martial arts background, I asked about trying and we spar for fun. I’m very much a beginner still though."}, {"t": "LESSONS FROM LEGENDS", "q": "What has a professor said to you that stuck with you/has a professor impacted you in a way that changed how you look at studies/the world? (Tell us the story!)", "a": "My cohort got to learn from B.Yasko in a design studies mini course before his sabbatical, and I think a lot of what he lectured about was wonderful & realistic: on a designer’s exigence, how we can be mindful of the images, words, structures we make affecting people in the long term & across different places. In lab, I realized opinionatedness that comes from critically thinking about where a design leads somebody through an experience can be a great ability to sharpen.\n\nDunno why I still remember it, but another thing that stuck to me was something S.Stadelmeier said about the fact that he didn’t quite believe in getting an education for a job or something along those lines— we get a unique exploratory, connective experience here at uni, and that we develop and go through these things to get a sense of control over our lives. Control isn’t real, it’s not up to us in the grand scheme of reality.\n\nBefore the beginning of fall break, my Products professor M.Zwyica gave some final thoughts to us. One thing he said was to “have faith in the process”, and I think that’s something I forget sometimes."}, {"t": "OLD BOOKS NEW FRIENDS", "q": "Describe an opportunity CMU has given that has impacted you greatly and how it impacted you. (what is the story of how you got the opportunity)", "a": "I’m just grateful that I was able to join the Hunt Library working at their circulation desk with some really kind people heh"}, {"t": "JOLLY FRUIT FELLOW", "q": "What is a moment of kindness between you and someone on campus (big or small) that has stuck with you? (share an anecdote!)", "a": "I get fruit bowls a lot at Hunan, and I like that sometimes this one person is really jolly when taking my order & joking about the fruit freely. It’s low stakes and makes my day feel lighter at that time."}, {"t": "FRISBEE FUN FINALS", "q": "What’s an unexpected side quest you’ve gone on at CMU that turned into a lasting memory? (and why did you go on it in the first place).", "a": "Me and my best friend bought a frisbee from the cmu store and spent over an hour on the day of our last finals throwing it back and forth on the Cut. We have sometimes broke it out to enjoy some time outside and together."}, {"t": "READY, SET, RUN!", "q": "What’s an unexpected side quest you’ve gone on at CMU that turned into a lasting memory? (and why did you go on it in the first place).", "a": "After going to the gym one night last year, my friends and I began playing on the hill behind Donner, going on the playground, taking photos & sitting on-top of the stone wall that oversees the tennis courts on campus. They were on the way of walking me back to my dorm (they all lived elsewhere), and it spiraled after I got rage baited by somebody and started running after them."}, {"t": "PSYCHED ABOUT PSYCH", "q": "What is a class you didn’t think you’d enjoy but ended up loving, and why?", "a": "I had no expectations for it, but I really loved taking Cox-Boyd’s course in Social Psych last sem. She has an extremely engaging way of teaching, incorporating anecdotes relevantly and clearly answering questions as well. I enjoyed learning about external impacts of pressures, perceived expectations that result in shifts in thinking— it helped more too that she gave us clear syllabus kinda guides of what we needed to know for exams. Overall, it made me remember why I did like Psychology."}, {"t": "THE REAL HEROS", "q": "Write a message for a friend/professor/CMU member about something you’re grateful for them for but haven’t said.", "a": "I’m grateful for the shop supervisors in Porter studio for Products a lot— they’re so patient & kind, and I feel bad about asking for reviewing the tools we use, but they’re always receptive to wanting us to learn and try ourselves & sharing knowledge."}, {"t": "FAIL UNTIL YOU FLY", "q": "Write a message of advice you’d give to others at CMU that you’ve learned through your own experiences with friends/professors/important people in your life here.", "a": "We're given the chance to fail here, and still keep going. This is the time to explore and branch out with a safety net if you fall. Ask questions, go places, try new things."}, {"t": "DON'T BE SCARED TO LIVE", "q": "Write a message of advice you’d give to others at CMU that you’ve learned through your own experiences with friends/professors/important people in your life here.", "a": "My achilles heel kinda is being scared. Scared of saying something odd, scared to ask a question, scared about talking to new people. I struggle with this, but don’t think so much about potential problematic moments that haven’t even happened yet. You gotta push through, even when tired, or there is still uncertainty. Meet so many people!"}, {"t": "WITHIN REASON", "q": "Write a message of advice you’d give to others at CMU that you’ve learned through your own experiences with friends/professors/important people in your life here.", "a": "Within legal limits, just say yes to anything and everything whenever people ask if you want to go do something. Trust me your classwork is the least of your worries. You will remember much more of the random bullshit you did. Also grades don't actually matter that much. Do enough class to get that degree with good enough grades to be proud, but otherwise spend all of your time enriching your university experience."}, {"t": "FRIED RICE THOUGHTFULLNESS", "q": "What is a moment of kindness between you and someone on campus (big or small) that has stuck with you? (share an anecdote!)", "a": "KG (who works at the front desk of the SLICE office) has once saved me some of her homemade kimchi fried rice after a brief conversation we've had about cooking and food. She is the sweetest person ever :)"}, {"t": "MOVING TO THE MUSIC", "q": "Describe an opportunity CMU has given that has impacted you greatly and how it impacted you. (what is the story of how you got the opportunity)", "a": "Participation in dance! The dance floor at CMU is an open space and has definitely shaped my experience in college: from the people I've met, the confidence I gained, to the growth I've had that started from just \"trying something new\"."}, {"t": "STATISTICAL NIGHTMARE", "q": "What has a professor said to you that stuck with you/has a professor impacted you in a way that changed how you look at studies/the world? (Tell us the story!)", "a": "C**** S******. He made me realize corruption is real in academia because sincerely how could someone like that be teaching a core Statistics class and not get fired somehow."}, {"t": "EQUATION FOR REASSURANCE", "q": "Who have you met at CMU that changed your life in some way? How has your life changed? (Tell us the story of how you first met!)", "a": "I met my current best friend in a math class. I don't have many friends from my high school days and have gotten distant from many of them since college has started. Talking with them has often helped me remember that I'm not less likeable and I'm not a burden to my friends. Even when it is a simple conversation."}, {"t": "ORDER UP", "q": "Write a message of advice you’d give to others at CMU that you’ve learned through your own experiences with friends/professors/important people in your life here.", "a": "Go get the mocha at Redhawk, it's very yummy. Always order it in a ceramic cup and enjoy it."}, {"t": "ADVICE WELL TAKEN", "q": "Who have you met at CMU that changed your life in some way? How has your life changed? (Tell us the story of how you first met!)", "a": "I met JB at pre-college. He was my drawing instructor that summer. Figure drawing was a great class, and I think I did some of the best drawings of my young life that summer. When I received my course evaluation, John mentioned that I was interested in studying fashion design and that my talent would be wasted if I went in that direction. He thought I would be better served getting a traditional art education. I listened to him, and that is part of how I decided to apply early decision to CMU. Carnegie Mellon opened my eyes to infinite possibilities. Interdisciplinary study was part of the culture even then, and I took classes in foreign languages, business and history."}, {"t": "STUCK IN THE STORM", "q": "What unexpected encounter led to a life changing connection (what is the story behind who you met and you that led you to!)", "a": "I had always seen this guy around campus, as we’re the same major, but never spoke to him. At the beginning of this semester, he stopped me while I was walking out of HOA, and introduced himself to me, and asked for my name. It was a quick interaction. There happened to be a big storm that day, so we were kinda stuck in CFA, and he started a conversation with me. We talked about everything for probably an hour and a half, and the only reason we stopped was because someone offered to give me a ride back home. Long story short, that interaction led to us talking more and we are now dating!"}, {"t": "A SENIOR'S KINDNESS", "q": "What is a moment of kindness between you and someone on campus (big or small) that has stuck with you? (share an anecdote!)", "a": "My freshman year was very hard for me, and one day I was feeling pretty depressed. I must have looked it, because a senior in the class I was taking approached me after class and let me know that if I ever needed anyone to talk to about anything, that they were there for me"}, {"t": "STOP LYING TO YOURSELF", "q": "Write a message for a friend/professor/CMU member about something you’re grateful for them for but haven’t said.", "a": "I am grateful that you told me to stop lying to myself. I did, and I feel like the path to everything I’ve ever wanted is so much clearer."}];
+// seeded shuffle so the wall hangs the same way every visit
+let seed=20261210;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+const order=STORIES.map((_,i)=>i);
+for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+const wall=document.getElementById('wall');
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('hi-seen')||'[]'))}catch(e){}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const sizes=[2,1,3,2,1,2,3,1,2,2,1,3,2,1,2,3,1,2,1,2,3,1,2];
+let k=0,si=0;
+while(k<order.length){
+  const n=Math.min(sizes[si++%sizes.length],order.length-k);
+  const st=document.createElement('div');st.className='strand';
+  st.style.setProperty('--h',(30+Math.floor(rnd()*190))+'px');
+  st.style.setProperty('--d',(5+rnd()*5).toFixed(2)+'s');
+  st.style.setProperty('--dl',(-rnd()*8).toFixed(2)+'s');
+  st.style.setProperty('--amp',(.35+rnd()*.7).toFixed(2)+'deg');
+  let h='<div class="string"></div>';
+  for(let m=0;m<n;m++,k++){
+    const i=order[k],s=STORIES[i];
+    h+=(m?'<div class="clip"></div>':'')+
+      `<button class="r${seen.has(s.t)?' seen':''}" data-i="${k}" style="--rot:${(rnd()*2.4-1.2).toFixed(2)}deg" aria-label="Read: ${esc(s.t)}">`+
+      `<b class="t">${esc(s.t)}</b><span><span class="sq"></span>Q: ${esc(s.q)}</span><span><span class="sq"></span>A: ${esc(s.a)}</span><i>HIDDEN IMPACT CMU</i></button>`;
+  }
+  st.innerHTML=h;wall.appendChild(st);
+}
+const ov=document.getElementById('ov'),hang=document.getElementById('hang');
+let cur=-1,last=null;
+const $=id=>document.getElementById(id);
+function count(){$('count').textContent=`${STORIES.length} RECEIPTS · ${seen.size} READ`}
+function show(pos){
+  cur=(pos+order.length)%order.length;const s=STORIES[order[cur]];
+  $('bn').textContent='NO. '+String(cur+1).padStart(3,'0')+' / '+String(order.length).padStart(3,'0');
+  $('bt').textContent=s.t;$('bq').textContent='Q: '+s.q;$('ba').textContent='A: '+s.a;
+  if(!ov.classList.contains('on')){last=document.activeElement;ov.classList.add('on');document.body.style.overflow='hidden'}
+  else{hang.style.animation='none';void hang.offsetWidth;hang.style.animation=''}
+  ov.scrollTop=0;$('close').focus();
+  seen.add(s.t);try{localStorage.setItem('hi-seen',JSON.stringify([...seen]))}catch(e){}
+  const b=wall.querySelector(`.r[data-i="${cur}"]`);if(b)b.classList.add('seen');count();
+}
+function hide(){ov.classList.remove('on');document.body.style.overflow='';if(last&&last.focus)last.focus()}
+wall.addEventListener('click',e=>{const b=e.target.closest('.r');if(b)show(+b.dataset.i)});
+$('close').onclick=hide;$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+$('rand').onclick=()=>{const un=order.map((_,p)=>p).filter(p=>!seen.has(STORIES[order[p]].t));const pool=un.length?un:order.map((_,p)=>p);show(pool[Math.floor(Math.random()*pool.length)])};
+ov.addEventListener('click',e=>{if(e.target===ov||e.target===hang)hide()});
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+count();
+</script>
 </body>
 </html>
