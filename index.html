@@ -27,42 +27,37 @@ button{font:inherit;cursor:pointer}
 
 /* the wall */
 #wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:0 26px;padding:0 16px 80px;max-width:1500px;margin:0 auto}
-.strand{display:flex;flex-direction:column;align-items:center;width:138px;transform-origin:top center;animation:sway var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
+.strand{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
 .strand:hover{animation-play-state:paused}
 @keyframes sway{from{transform:rotate(calc(var(--amp,.7deg)*-1))}to{transform:rotate(var(--amp,.7deg))}}
 .string{width:1px;background:linear-gradient(#b9bcc0,#8f9397);height:var(--h,60px)}
 .clip{width:9px;height:20px;position:relative;margin:-3px 0;z-index:2}
 .clip:before{content:"";position:absolute;left:1px;top:0;width:7px;height:8px;border:1.5px solid #7d8085;border-radius:50%}
 .clip:after{content:"";position:absolute;left:2px;top:7px;width:5px;height:12px;background:linear-gradient(90deg,#9a9da2,#e3e4e6 50%,#84878c);border-radius:1px 1px 3px 3px}
-.r{display:block;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:0;padding:12px 10px 14px;font-size:5.6px;line-height:1.5;
-  box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 14px -6px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s;position:relative;transform:rotate(var(--rot,0deg))}
+/* receipt form, proportions taken from the print sheets (1em = 10pt body) */
+.rc{width:22.7em;padding:4.2em 2.835em 4.4em;background:#fff;color:#000;line-height:1.495;text-align:left;font-weight:400;letter-spacing:0}
+.rc .t{display:block;font-size:1.3em;font-weight:700;line-height:1.49;margin:0 0 1.35em}
+.rc .q,.rc .a{display:block;margin:0;white-space:pre-line;font-size:1em}
+.rc .q{margin-bottom:2.99em}
+.rc .q b,.rc .a b{font-weight:700}
+.rc .f{display:block;text-align:center;margin:4.4em 0 0;font-style:normal;font-size:1em}
+.r{display:block;border:0;font-family:inherit;font-size:5.6px;box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 14px -6px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s;position:relative;transform:rotate(var(--rot,0deg))}
 .r:hover,.r:focus-visible{transform:rotate(0) scale(1.07);box-shadow:0 2px 2px rgba(0,0,0,.14),0 18px 28px -10px rgba(0,0,0,.5);z-index:3}
-.r.seen{background:#f3f0e6}
-.r b.t{display:block;font-size:8.5px;line-height:1.25;letter-spacing:.04em;margin-bottom:8px;font-weight:700}
-.r span{display:block;margin-bottom:7px;white-space:pre-line}
-.r i{display:block;font-style:normal;text-align:right;font-size:5px;margin-top:10px;letter-spacing:.05em}
-.sq{display:inline-block;width:.75em;height:.75em;background:var(--ink);margin-right:.5em}
 
 /* reading view */
 #ov{position:fixed;inset:0;background:rgba(20,20,22,.72);display:none;overflow-y:auto;z-index:10;padding:0 12px 60px;-webkit-overflow-scrolling:touch}
 #ov.on{display:block}
-.hang{width:min(400px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:center;transform-origin:top center}
+.hang{width:max-content;max-width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;transform-origin:top center}
 #ov.on .hang{animation:drop .55s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes drop{from{transform:translateY(-70%) rotate(-3deg);opacity:.3}to{transform:none;opacity:1}}
 .hang .string{height:56px;background:#d5d7da}
 .hang .clip{transform:scale(1.6);margin:2px 0 4px}
-.big{width:100%;background:var(--paper);padding:38px 30px 30px;font-size:15px;line-height:1.6;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);position:relative}
-.big:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px}
-.big h2{font-size:21px;line-height:1.3;letter-spacing:.05em;margin:0 0 26px;font-weight:700}
-.big p{margin:0 0 20px;white-space:pre-line}
-.big .q{font-weight:500}
-.big .f{text-align:right;font-size:12px;letter-spacing:.08em;margin:34px 0 0;font-weight:500}
-.big .no{font-size:11px;color:#777;letter-spacing:.08em;margin-bottom:18px;display:flex;justify-content:space-between;border-bottom:1px dashed #999;padding-bottom:10px}
+.big{font-size:min(10pt,calc((100vw - 24px)/22.7));box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 .nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(20,20,22,.9) 45%);z-index:11}
 .nav .btn{background:#fff;color:var(--ink)}
 .x{position:fixed;top:12px;right:14px;z-index:12;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:20px;line-height:1}
 footer{text-align:center;font-size:11px;color:#666;padding:0 20px 40px;letter-spacing:.06em}
-@media (max-width:520px){#wall{gap:0 14px;padding:0 8px 60px}.strand{width:calc(33.3vw - 16px);min-width:96px}.big{padding:30px 22px 26px;font-size:14px}}
+@media (max-width:520px){#wall{gap:0 12px;padding:0 6px 60px}.r{font-size:4.6px}}
 @media (prefers-reduced-motion:reduce){.strand,#ov.on .hang{animation:none}}
 </style>
 </head>
@@ -82,13 +77,7 @@ footer{text-align:center;font-size:11px;color:#666;padding:0 20px 40px;letter-sp
   <button class="x" id="close" aria-label="Close receipt">&times;</button>
   <div class="hang" id="hang">
     <div class="string"></div><div class="clip"></div>
-    <article class="big">
-      <div class="no"><span id="bn"></span><span>HIDDEN IMPACT CMU</span></div>
-      <h2 id="bt"></h2>
-      <p class="q"><span class="sq"></span><span id="bq"></span></p>
-      <p><span class="sq"></span><span id="ba"></span></p>
-      <p class="f">HIDDEN IMPACT CMU</p>
-    </article>
+    <article class="big rc"><span class="t" id="bt"></span><span class="q"><b>Q:</b> <span id="bq"></span></span><span class="a"><b>A:</b> <span id="ba"></span></span><span class="f">HIDDEN IMPACT CMU</span></article>
   </div>
   <div class="nav">
     <button class="btn" id="prev">&larr; Prev</button>
@@ -118,8 +107,8 @@ while(k<order.length){
   for(let m=0;m<n;m++,k++){
     const i=order[k],s=STORIES[i];
     h+=(m?'<div class="clip"></div>':'')+
-      `<button class="r${seen.has(s.t)?' seen':''}" data-i="${k}" style="--rot:${(rnd()*2.4-1.2).toFixed(2)}deg" aria-label="Read: ${esc(s.t)}">`+
-      `<b class="t">${esc(s.t)}</b><span><span class="sq"></span>Q: ${esc(s.q)}</span><span><span class="sq"></span>A: ${esc(s.a)}</span><i>HIDDEN IMPACT CMU</i></button>`;
+      `<button class="r rc" data-i="${k}" style="--rot:${(rnd()*2.4-1.2).toFixed(2)}deg" aria-label="Read: ${esc(s.t)}">`+
+      `<span class="t">${esc(s.t)}</span><span class="q"><b>Q:</b> ${esc(s.q)}</span><span class="a"><b>A:</b> ${esc(s.a)}</span><span class="f">HIDDEN IMPACT CMU</span></button>`;
   }
   st.innerHTML=h;wall.appendChild(st);
 }
@@ -129,13 +118,12 @@ const $=id=>document.getElementById(id);
 function count(){$('count').textContent=`${STORIES.length} RECEIPTS · ${seen.size} READ`}
 function show(pos){
   cur=(pos+order.length)%order.length;const s=STORIES[order[cur]];
-  $('bn').textContent='NO. '+String(cur+1).padStart(3,'0')+' / '+String(order.length).padStart(3,'0');
-  $('bt').textContent=s.t;$('bq').textContent='Q: '+s.q;$('ba').textContent='A: '+s.a;
+  $('bt').textContent=s.t;$('bq').textContent=s.q;$('ba').textContent=s.a;
   if(!ov.classList.contains('on')){last=document.activeElement;ov.classList.add('on');document.body.style.overflow='hidden'}
   else{hang.style.animation='none';void hang.offsetWidth;hang.style.animation=''}
   ov.scrollTop=0;$('close').focus();
   seen.add(s.t);try{localStorage.setItem('hi-seen',JSON.stringify([...seen]))}catch(e){}
-  const b=wall.querySelector(`.r[data-i="${cur}"]`);if(b)b.classList.add('seen');count();
+  count();
 }
 function hide(){ov.classList.remove('on');document.body.style.overflow='';if(last&&last.focus)last.focus()}
 wall.addEventListener('click',e=>{const b=e.target.closest('.r');if(b)show(+b.dataset.i)});
