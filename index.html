@@ -15,25 +15,25 @@ html,body{margin:0}
 body{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--ink);background:var(--wall);min-height:100vh;
   background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.2px),radial-gradient(rgba(255,255,255,.7) 1px,transparent 1.2px);
   background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
-header{padding:28px 20px 18px;text-align:center;background:#f6f6f4;border-bottom:10px solid var(--wood);box-shadow:0 2px 0 #8d6436}
+header{padding:16px 20px 10px;text-align:center}
 h1{margin:0;font-size:clamp(20px,4vw,34px);letter-spacing:.14em;font-weight:700}
-header p{margin:10px auto 0;max-width:560px;font-size:13px;line-height:1.55;color:#444}
-.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+header p{margin:6px auto 0;max-width:none;font-size:12px;line-height:1.5;color:#444}
+.bar{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
 button{font:inherit;cursor:pointer}
-.btn{background:var(--ink);color:#fff;border:0;padding:9px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.btn{background:var(--ink);color:#fff;border:0;padding:7px 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn:focus-visible,.r:focus-visible,.x:focus-visible{outline:3px solid #c41230;outline-offset:3px}
-.count{font-size:11px;color:#666;margin-top:10px;letter-spacing:.06em}
+.count{font-size:11px;color:#666;letter-spacing:.06em}
 
 /* the wall */
-#wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:0 26px;padding:0 16px 80px;max-width:1500px;margin:0 auto}
+#wall{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:0 2.2em;padding:0 16px 10px;margin:0 auto;font-size:5px}
 .strand{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
 .strand:hover{animation-play-state:paused}
 @keyframes sway{from{transform:rotate(calc(var(--amp,.7deg)*-1))}to{transform:rotate(var(--amp,.7deg))}}
-.string{width:1px;background:linear-gradient(#b9bcc0,#8f9397);height:var(--h,60px)}
-.clip{width:9px;height:20px;position:relative;margin:-3px 0;z-index:2}
-.clip:before{content:"";position:absolute;left:1px;top:0;width:7px;height:8px;border:1.5px solid #7d8085;border-radius:50%}
-.clip:after{content:"";position:absolute;left:2px;top:7px;width:5px;height:12px;background:linear-gradient(90deg,#9a9da2,#e3e4e6 50%,#84878c);border-radius:1px 1px 3px 3px}
+.string{width:1px;background:linear-gradient(#b9bcc0,#8f9397);height:var(--h,10em)}
+.clip{width:1.6em;height:3.6em;position:relative;margin:-.5em 0;z-index:2}
+.clip:before{content:"";position:absolute;left:.15em;top:0;width:1.3em;height:1.4em;border:.25em solid #7d8085;border-radius:50%;box-sizing:border-box}
+.clip:after{content:"";position:absolute;left:.35em;top:1.25em;width:.9em;height:2.1em;background:linear-gradient(90deg,#9a9da2,#e3e4e6 50%,#84878c);border-radius:.2em .2em .5em .5em}
 /* receipt form, proportions taken from the print sheets (1em = 10pt body) */
 .rc{width:22.7em;padding:4.2em 2.835em 4.4em;background:#fff;color:#000;line-height:1.495;text-align:left;font-weight:400;letter-spacing:0}
 .rc .t{display:block;font-size:1.3em;font-weight:700;line-height:1.49;margin:0 0 1.35em}
@@ -41,13 +41,13 @@ button{font:inherit;cursor:pointer}
 .rc .q{margin-bottom:2.99em}
 .rc .q b,.rc .a b{font-weight:700}
 .rc .f{display:block;text-align:center;margin:4.4em 0 0;font-style:normal;font-size:1em}
-.r{display:block;border:0;font-family:inherit;font-size:5.6px;box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 14px -6px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s;position:relative;transform:rotate(var(--rot,0deg))}
-.r:hover,.r:focus-visible{transform:rotate(0) scale(1.07);box-shadow:0 2px 2px rgba(0,0,0,.14),0 18px 28px -10px rgba(0,0,0,.5);z-index:3}
+.r{display:block;border:0;font-family:inherit;font-size:1em;flex:none;box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 14px -6px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s;position:relative;transform:rotate(var(--rot,0deg))}
+.r:hover,.r:focus-visible{transform:rotate(0) scale(1.15);box-shadow:0 2px 2px rgba(0,0,0,.14),0 18px 28px -10px rgba(0,0,0,.5);z-index:3}
 
 /* reading view */
 #ov{position:fixed;inset:0;background:rgba(20,20,22,.72);display:none;overflow-y:auto;z-index:10;padding:0 12px 60px;-webkit-overflow-scrolling:touch}
 #ov.on{display:block}
-.hang{width:max-content;max-width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;transform-origin:top center}
+.hang{font-size:5.6px;width:max-content;max-width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;transform-origin:top center}
 #ov.on .hang{animation:drop .55s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes drop{from{transform:translateY(-70%) rotate(-3deg);opacity:.3}to{transform:none;opacity:1}}
 .hang .string{height:56px;background:#d5d7da}
@@ -56,8 +56,6 @@ button{font:inherit;cursor:pointer}
 .nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(20,20,22,.9) 45%);z-index:11}
 .nav .btn{background:#fff;color:var(--ink)}
 .x{position:fixed;top:12px;right:14px;z-index:12;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:20px;line-height:1}
-footer{text-align:center;font-size:11px;color:#666;padding:0 20px 40px;letter-spacing:.06em}
-@media (max-width:520px){#wall{gap:0 12px;padding:0 6px 60px}.r{font-size:4.6px}}
 @media (prefers-reduced-motion:reduce){.strand,#ov.on .hang{animation:none}}
 </style>
 </head>
@@ -67,11 +65,10 @@ footer{text-align:center;font-size:11px;color:#666;padding:0 20px 40px;letter-sp
   <p>Stories from the CMU community, printed as receipts and hung on a wall. Pick one off the line to read it.</p>
   <div class="bar">
     <button class="btn" id="rand">Pull a random receipt</button>
+    <div class="count" id="count"></div>
   </div>
-  <div class="count" id="count"></div>
 </header>
 <main id="wall" aria-label="Wall of hanging receipts"></main>
-<footer>HIDDEN IMPACT CMU</footer>
 
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="bt">
   <button class="x" id="close" aria-label="Close receipt">&times;</button>
@@ -94,24 +91,36 @@ for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],orde
 const wall=document.getElementById('wall');
 let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('hi-seen')||'[]'))}catch(e){}
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const sizes=[2,1,3,2,1,2,3,1,2,2,1,3,2,1,2,3,1,2,1,2,3,1,2];
-let k=0,si=0;
-while(k<order.length){
-  const n=Math.min(sizes[si++%sizes.length],order.length-k);
-  const st=document.createElement('div');st.className='strand';
-  st.style.setProperty('--h',(30+Math.floor(rnd()*190))+'px');
-  st.style.setProperty('--d',(5+rnd()*5).toFixed(2)+'s');
-  st.style.setProperty('--dl',(-rnd()*8).toFixed(2)+'s');
-  st.style.setProperty('--amp',(.35+rnd()*.7).toFixed(2)+'deg');
-  let h='<div class="string"></div>';
-  for(let m=0;m<n;m++,k++){
-    const i=order[k],s=STORIES[i];
-    h+=(m?'<div class="clip"></div>':'')+
-      `<button class="r rc" data-i="${k}" style="--rot:${(rnd()*2.4-1.2).toFixed(2)}deg" aria-label="Read: ${esc(s.t)}">`+
-      `<span class="t">${esc(s.t)}</span><span class="q"><b>Q:</b> ${esc(s.q)}</span><span class="a"><b>A:</b> ${esc(s.a)}</span><span class="f">HIDDEN IMPACT CMU</span></button>`;
-  }
-  st.innerHTML=h;wall.appendChild(st);
+const els=order.map((si,k)=>{const s=STORIES[si],b=document.createElement('button');
+  b.className='r rc';b.dataset.i=k;b.style.setProperty('--rot',(rnd()*2.4-1.2).toFixed(2)+'deg');b.setAttribute('aria-label','Read: '+s.t);
+  b.innerHTML=`<span class="t">${esc(s.t)}</span><span class="q"><b>Q:</b> ${esc(s.q)}</span><span class="a"><b>A:</b> ${esc(s.a)}</span><span class="f">HIDDEN IMPACT CMU</span>`;return b});
+const RW=22.7,GAP=2.2,CLIP=2.6,MINS=3;
+function layout(){
+  let sd=7;const r=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296;
+  // measure every receipt in em
+  wall.innerHTML='';wall.style.fontSize='10px';wall.style.flexWrap='wrap';els.forEach(e=>wall.appendChild(e));
+  const H=els.map(e=>e.offsetHeight/10);wall.style.flexWrap='';
+  const W=window.innerWidth-32,fit=window.innerWidth>=900;
+  const availH=window.innerHeight-document.querySelector('header').offsetHeight-16;
+  const byH=H.map((h,i)=>i).sort((a,b)=>H[b]-H[a]);
+  const pack=N=>{const cols=Array.from({length:N},()=>({it:[],h:0}));
+    byH.forEach(i=>{const c=cols.reduce((m,x)=>x.h<m.h?x:m);c.h+=H[i]+(c.it.length?CLIP:0);c.it.push(i)});
+    return{cols,max:Math.max(...cols.map(c=>c.h))+MINS}};
+  let best=null;
+  if(fit){for(let N=6;N<=els.length;N++){const p=pack(N),fs=Math.min(W/(N*RW+(N-1)*GAP),availH/(p.max*1.02));if(!best||fs>best.fs)best={...p,fs}}}
+  else{const fs=4.6,N=Math.max(2,Math.floor((W/fs+GAP)/(RW+GAP)));best={...pack(N),fs}}
+  wall.innerHTML='';wall.style.fontSize=best.fs+'px';
+  const cols=best.cols.slice();for(let i=cols.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[cols[i],cols[j]]=[cols[j],cols[i]]}
+  cols.forEach(c=>{const st=document.createElement('div');st.className='strand';
+    st.style.setProperty('--h',(MINS+r()*(best.max-MINS-c.h)).toFixed(2)+'em');
+    st.style.setProperty('--d',(5+r()*5).toFixed(2)+'s');st.style.setProperty('--dl',(-r()*8).toFixed(2)+'s');st.style.setProperty('--amp',(.3+r()*.5).toFixed(2)+'deg');
+    const sg=document.createElement('div');sg.className='string';st.appendChild(sg);
+    const it=c.it.slice();for(let i=it.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[it[i],it[j]]=[it[j],it[i]]}
+    it.forEach((i,m)=>{if(m){const cl=document.createElement('div');cl.className='clip';st.appendChild(cl)}st.appendChild(els[i])});
+    wall.appendChild(st)});
 }
+layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
 const ov=document.getElementById('ov'),hang=document.getElementById('hang');
 let cur=-1,last=null;
 const $=id=>document.getElementById(id);
